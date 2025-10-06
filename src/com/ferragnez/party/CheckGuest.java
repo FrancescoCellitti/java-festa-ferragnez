@@ -9,8 +9,9 @@ public class CheckGuest {
         Scanner sc = new Scanner(System.in);
         System.out.println("per favore inserire il tuo nome:");
         String name = sc.nextLine();
+        sc.close();
 
-         for (int i = 0; i < Guests.length; i++){
+        /*  for (int i = 0; i < Guests.length; i++){
             if (Guests[i].toLowerCase().contains(name.toLowerCase())){
                 isInvited = true;
                 break;
@@ -18,7 +19,15 @@ public class CheckGuest {
                 index++;
             }
             
+        } */
+       while(!isInvited && index < Guests.length){
+        if(Guests[index].toLowerCase().contains(name.toLowerCase())){
+            isInvited = true;
+        }else{
+            index ++;
         }
+
+       }
         if(isInvited){
             System.out.println("sei stato invitato");
         } else {
