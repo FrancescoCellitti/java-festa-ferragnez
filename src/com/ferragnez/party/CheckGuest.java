@@ -10,9 +10,10 @@ public class CheckGuest {
         System.out.println("per favore inserire il tuo nome:");
         String name = sc.nextLine();
 
-        for (int i = 0; i < Guests.length; i++){
-            if (Guests[i].equalsIgnoreCase(name)){
+         for (int i = 0; i < Guests.length; i++){
+            if (Guests[i].toLowerCase().contains(name.toLowerCase())){
                 isInvited = true;
+                break;
             }else{
                 index++;
             }
@@ -22,6 +23,8 @@ public class CheckGuest {
             System.out.println("sei stato invitato");
         } else {
             System.out.println("non sei stato invitato");
-        }
+        } 
+
+
     }
 }
