@@ -3,7 +3,7 @@ import java.util.Scanner;
 
 public class CheckGuest {
     public static void main(String[] args) {
-        String[] Guests = {"Dua Lipa", "Paris Hilton"," Manuel Agnelli", "J-Ax", "Francesco Totti", "Ilary Blasi", "Bebe Vio", "Luis", "Pardis Zarei", "Martina Maccherone", "Rachel Zeilic"};
+        String[] Guests = {"Dua Lipa", "Paris Hilton","Manuel Agnelli", "J-Ax", "Francesco Totti", "Ilary Blasi", "Bebe Vio", "Luis", "Pardis Zarei", "Martina Maccherone", "Rachel Zeilic"};
         Boolean isInvited = false;
         int index = 0;
         Scanner sc = new Scanner(System.in);
@@ -21,7 +21,9 @@ public class CheckGuest {
             
         } */
        while(!isInvited && index < Guests.length){
-        if(Guests[index].toLowerCase().contains(name.toLowerCase())){
+        String guestNoSpaces = Guests[index].replace(" ", "").toLowerCase();
+        String nameNoSpaces = name.replace(" ", "").toLowerCase();
+        if(guestNoSpaces.toLowerCase().contains(nameNoSpaces.toLowerCase())){
             isInvited = true;
         }else{
             index ++;
